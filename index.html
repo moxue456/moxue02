@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>莫雪 | MO XUE</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #f1f5f9;
+            --dot-color: #cbd5e1;
+            --radius-ball: 120px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0;
+            background-attachment: fixed;
+        }
+
+        /* --- 顶部导航栏 --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .navbar > * {
+            pointer-events: auto;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .nav-links a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .lang-switch {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* --- 首屏互动区域 --- */
+        .hero {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .hero-text-base {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .ball {
+            position: absolute;
+            top: 0; left: 0;
+            width: calc(var(--radius-ball) * 2);
+            height: calc(var(--radius-ball) * 2);
+            background-color: var(--text-main);
+            border-radius: 50%;
+            z-index: 2;
+            cursor: grab;
+            touch-action: none;
+        }
+        .ball:active {
+            cursor: grabbing;
+        }
+
+        .hero-text-mask {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            color: #ffffff;
+            pointer-events: none;
+            clip-path: circle(0px at -100px -100px);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            text-align: center;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero-title i {
+            font-style: italic;
+            font-weight: 800;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(14px, 2vw, 18px);
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- 下方内容区域 --- */
+        .content-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 24px 100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 数据统计卡片 */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+            cursor: crosshair;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-content {
+            padding: 40px 24px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .water-canvas {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* 通用卡片样式 */
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 32px;
+            scroll-margin-top: 100px;
+        }
+
+        .list-item {
+            display: flex;
+            gap: 32px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.02);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .list-item:hover {
+            border-color: #cbd5e1;
+            box-shadow: 0 15px 35px -10px rgba(0,0,0,0.08);
+        }
+
+        .item-icon {
+            width: 64px;
+            height: 64px;
+            background: var(--text-main);
+            color: white;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .item-title {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .item-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-family: monospace;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: auto; 
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .skill-tag-name {
+            margin-right: 8px;
+        }
+
+        .skill-tag-level {
+            background: var(--text-main);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+        }
+
+        .skill-tag-level.grey {
+            background: #e2e8f0;
+            color: var(--text-muted);
+        }
+
+        /* --- 椭圆 3D 滚播容器 (特供给项目经历) --- */
+        .horizontal-scroll-container {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            padding-bottom: 32px;
+            margin-left: -24px;
+            margin-right: -24px;
+            padding-left: 24px;
+            padding-right: 24px;
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+            scroll-behavior: auto; 
+            position: relative; 
+        }
+
+        .horizontal-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .horizontal-scroll-container .list-item {
+            flex-direction: column; 
+            min-width: 340px; 
+            width: 340px;
+            height: 380px; 
+            margin-bottom: 0;
+            padding: 32px;
+            gap: 20px;
+            align-items: flex-start;
+            overflow: hidden; 
+            position: relative;
+            cursor: pointer; 
+            transform-style: preserve-3d; 
+        }
+
+        .horizontal-scroll-container .item-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .elliptical-container {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+            padding-left: calc(50% - 170px);
+            padding-right: calc(50% - 170px);
+            align-items: center;
+            overflow-y: visible; 
+            padding-top: 20px; 
+        }
+
+        .elliptical-wrapper {
+            flex: 0 0 auto;
+            width: 340px;
+            height: 380px;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            transition: opacity 0.2s ease;
+        }
+
+        .elliptical-wrapper .list-item {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            box-shadow: 0 15px 35px -10px rgba(0,0,0,0.1);
+        }
+
+        /* --- 机械拨盘时光轴 (Dial Timeline) --- */
+        .dial-timeline-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-top: 40px;
+            min-height: 500px;
+        }
+
+        .dial-wrapper {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 140px;
+            height: 140px;
+            z-index: 20;
+        }
+
+        #dial-particle-canvas {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 350px;
+            height: 350px;
+            z-index: -1;
+            pointer-events: none;
+            mix-blend-mode: screen; /* 增强发光感 */
+        }
+
+        .dial-knob {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.1),
+                        0 10px 20px rgba(0,0,0,0.3),
+                        0 0 0 10px rgba(15, 23, 42, 0.05); /* 外圈机械护板 */
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* 带有机械回弹感的过渡 */
+        }
+
+        .dial-inner {
+            position: absolute;
+            top: 20%; left: 20%; right: 20%; bottom: 20%;
+            background: #0f172a;
+            border-radius: 50%;
+            box-shadow: inset 0 5px 10px rgba(0,0,0,0.6);
+        }
+
+        .dial-pointer {
+            position: absolute;
+            right: -15px; /* 指针突出旋钮外缘 */
+            top: 50%;
+            margin-top: -3px;
+            width: 30px;
+            height: 6px;
+            background: #38bdf8;
+            border-radius: 3px;
+            box-shadow: 0 0 12px #38bdf8; /* 指示灯发光效果 */
+            z-index: 2;
+        }
+
+        .dial-cards {
+            margin-left: 200px; /* 为左侧拨盘留出空间 */
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            width: calc(100% - 200px);
+            position: relative;
+            padding: 40px 0;
+        }
+
+        /* 恢复原初的横向宽方框布局 */
+        .dial-cards .list-item {
+            flex-direction: row;
+            width: 100%;
+            height: auto;
+            min-height: 160px;
+            margin-bottom: 0;
+            align-items: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center left;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dial-cards .item-header {
+            flex-direction: row;
+            align-items: center;
+        }
+
+        /* 沿着拨盘排列的弧度位置分布 */
+        .dial-cards .arc-card-0 { transform: translateX(60px); } /* 上部卡片靠右 */
+        .dial-cards .arc-card-1 { transform: translateX(0px); }  /* 中部卡片靠左贴近拨盘 */
+        .dial-cards .arc-card-2 { transform: translateX(60px); } /* 下部卡片靠右 */
+
+        /* 鼠标悬停时的立体上浮前突效果 */
+        .dial-cards .arc-card-0:hover { transform: translateX(50px) translateY(-10px) scale(1.02); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15); z-index: 10;}
+        .dial-cards .arc-card-1:hover { transform: translateX(-10px) translateY(-10px) scale(1.02); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15); z-index: 10;}
+        .dial-cards .arc-card-2:hover { transform: translateX(50px) translateY(-10px) scale(1.02); box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15); z-index: 10;}
+
+
+        /* --- 翻页后详细内容样式 (暗黑模式) --- */
+        .detailed-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            margin: auto 0; 
+            width: 100%;
+            color: #f1f5f9;
+            font-size: 15px;
+            line-height: 1.8;
+            padding-left: 16px;
+        }
+
+        .detailed-content li {
+            margin-bottom: 12px;
+            text-align: justify;
+            list-style-type: disc;
+        }
+
+        .detailed-content li::marker {
+            color: #38bdf8;
+        }
+
+        /* 翻转状态的卡片背景色和边框反转 */
+        .list-item.flipped-state {
+            background-color: var(--text-main) !important;
+            border-color: var(--text-main) !important;
+            box-shadow: inset 0 20px 40px rgba(0,0,0,0.4) !important;
+        }
+
+        /* --- 汽车急刹动画 (Hard Brake Animation) --- */
+        .brake-element {
+            opacity: 0; 
+            transform: translateY(400px); 
+        }
+
+        .brake-element.active-brake {
+            animation: hardBrakeSlide 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+        }
+
+        @keyframes hardBrakeSlide {
+            0% { opacity: 0; transform: translateY(400px) skewY(0deg); }
+            45% { opacity: 1; transform: translateY(-25px) skewY(4deg); }
+            65% { transform: translateY(15px) skewY(-2deg); }
+            80% { transform: translateY(-5px) skewY(1deg); }
+            90% { transform: translateY(2px) skewY(0deg); }
+            100% { opacity: 1; transform: translateY(0) skewY(0deg); }
+        }
+
+        /* --- 3D 中线多页连翻动效 (Multi-Page Split-Flap) --- */
+        .split-flipping::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(15, 23, 42, 0.3);
+            z-index: 25; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .flip-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%; 
+            background-color: #ffffff;
+            background-image: repeating-linear-gradient(
+                transparent, transparent 24px,
+                #f1f5f9 24px, #f1f5f9 26px
+            );
+            background-size: 100% 50px;
+            background-position: 0 20px;
+            transform-origin: bottom center; 
+            z-index: 20;
+            opacity: 0;
+            border-radius: 20px 20px 0 0; 
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.02),
+                        0 15px 25px -5px rgba(0,0,0,0.15);
+            pointer-events: none;
+        }
+
+        @keyframes flapDownAnim {
+            0% { transform: perspective(1200px) rotateX(0deg); opacity: 0; }
+            0.1% { opacity: 1; filter: brightness(1); }
+            50% { transform: perspective(1200px) rotateX(-90deg); opacity: 1; filter: brightness(0.8); }
+            99.9% { transform: perspective(1200px) rotateX(-180deg); opacity: 1; filter: brightness(0.95); }
+            100% { transform: perspective(1200px) rotateX(-180deg); opacity: 0; }
+        }
+
+        /* --- 响应式设计 --- */
+        @media (max-width: 768px) {
+            :root { --radius-ball: 70px; }
+            .navbar { padding: 0 20px; height: 60px; }
+            .nav-links { display: none; }
+            .stats-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
+            .list-item { flex-direction: column; gap: 20px; padding: 24px; }
+            
+            .horizontal-scroll-container .list-item,
+            .elliptical-wrapper {
+                min-width: 280px; width: 280px;
+                height: 340px; 
+            }
+            .elliptical-container {
+                padding-left: calc(50% - 140px);
+                padding-right: calc(50% - 140px);
+            }
+
+            /* 机械拨盘移动端适配 */
+            .dial-timeline-container { flex-direction: column; align-items: flex-start; }
+            .dial-wrapper { position: relative; left: auto; top: auto; transform: none; margin: 0 auto 40px; width: 100px; height: 100px; }
+            /* 移动端指针朝下 */
+            .dial-pointer { bottom: -15px; right: 50%; top: auto; width: 6px; height: 30px; margin-right: -3px; margin-top: 0; }
+            .dial-cards { margin-left: 0; width: 100%; }
+            .dial-cards .list-item { flex-direction: column; align-items: flex-start; }
+            .dial-cards .arc-card-0, .dial-cards .arc-card-1, .dial-cards .arc-card-2 { transform: translateX(0) !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">MO XUE</div>
+        <div class="nav-links">
+            <a href="#about">教育背景</a>
+            <a href="#projects">项目经历</a>
+            <a href="#experience">校园经历</a>
+        </div>
+        <div class="nav-right">
+            <span>📍 河南</span>
+            <div class="lang-switch">中</div>
+        </div>
+    </nav>
+
+    <!-- 首屏物理交互区域 -->
+    <div class="hero" id="hero">
+        <div class="hero-text-base">
+            <div class="hero-title">HELLO <i>I'M</i><br><b>Mo Xue</b></div>
+            <div class="hero-subtitle">Software Engineering Student · Exploring AI</div>
+        </div>
+        <div class="ball" id="ball"></div>
+        <div class="hero-text-mask" id="mask">
+            <div class="hero-title">你好 <i>我是</i><br><b>莫雪</b></div>
+            <div class="hero-subtitle">“少说废话 直接行动”</div>
+        </div>
+    </div>
+
+    <!-- 全局粒子特效图层 -->
+    <canvas id="particle-canvas" style="position:fixed; top:0; left:0; width:100vw; height:100vh; pointer-events:none; z-index:90;"></canvas>
+
+    <!-- 内容区域 -->
+    <div class="content-container">
+        
+        <!-- 数据卡片 -->
+        <div class="stats-row">
+            <div class="stat-card" id="card-1">
+                <canvas class="water-canvas"></canvas>
+                <div class="stat-content">
+                    <h3>3+</h3>
+                    <p>核心竞赛奖项</p>
+                </div>
+            </div>
+            <div class="stat-card" id="card-2">
+                <canvas class="water-canvas"></canvas>
+                <div class="stat-content">
+                    <h3>3项</h3>
+                    <p>校园核心统筹</p>
+                </div>
+            </div>
+            <div class="stat-card" id="card-3">
+                <canvas class="water-canvas"></canvas>
+                <div class="stat-content">
+                    <h3>100%</h3>
+                    <p>团队行动与执行力</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="about">教育背景</h2>
+
+        <div class="list-item">
+            <div class="item-icon">EDU</div>
+            <div class="item-content">
+                <div class="item-header">
+                    <div class="item-title">河南大学</div>
+                    <div class="item-subtitle">本科 · 软件工程（数智空间） · 2025.09 - 2029.06</div>
+                </div>
+                <div class="tags-container">
+                    <div class="skill-tag"><span class="skill-tag-name">程序设计基础</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">面向对象程序设计</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">计算机科学导论</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">高等数学</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">线性代数</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">离散数学</span></div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="projects" style="margin-top: 60px;">项目经历</h2>
+
+        <!-- 横向椭圆滚动容器：项目经历 -->
+        <div class="horizontal-scroll-container elliptical-container" id="project-carousel">
+            
+            <div class="elliptical-wrapper">
+                <div class="list-item" onclick="flipCard(this)">
+                    <div class="item-icon brake-element">AI</div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-title brake-element">人工智能算法精英大赛</div>
+                            <div class="item-subtitle brake-element">校赛二等奖 · 2025.10</div>
+                        </div>
+
+                        <ul class="detailed-content">
+                            <li>主导选题策划，提出多项创新方案确立项目方向。</li>
+                            <li>承担关键对外协调，作为指导老师与团队间的高效沟通桥梁。</li>
+                            <li>统筹线下协作，完成两轮项目打磨及最终成果修缮，保障项目高质量推进。</li>
+                        </ul>
+
+                        <div class="tags-container">
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">选题策划</span><span class="skill-tag-level">精通</span></div>
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">团队统筹</span><span class="skill-tag-level grey">熟练</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="elliptical-wrapper">
+                <div class="list-item" onclick="flipCard(this)">
+                    <div class="item-icon brake-element">TB</div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-title brake-element">“挑战杯”创业计划竞赛</div>
+                            <div class="item-subtitle brake-element">院赛一等奖 · 2025.10 - 2025.11</div>
+                        </div>
+
+                        <ul class="detailed-content">
+                            <li>负责商业计划书内容修缮，累计优化 20 余页，确保方案的完整性。</li>
+                            <li>为主答辩手梳理并预设了 10 余道针对性辩题，帮助辩手应对评委提问。</li>
+                            <li>竞赛现场记录评委反馈，赛后组织团队复盘，分析优劣势并明确改进方向。</li>
+                        </ul>
+
+                        <div class="tags-container">
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">商业计划</span><span class="skill-tag-level">精通</span></div>
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">答辩支持</span><span class="skill-tag-level grey">熟练</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="elliptical-wrapper">
+                <div class="list-item" onclick="flipCard(this)">
+                    <div class="item-icon brake-element">ES</div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-title brake-element">高校企业竞争模拟大赛</div>
+                            <div class="item-subtitle brake-element">校赛三等奖 · 2025.10 - 2025.11</div>
+                        </div>
+
+                        <ul class="detailed-content">
+                            <li>在团队中担任队长，负责指导老师链接及组内交流组织。</li>
+                            <li>赛中统筹协调各部分运营并主导核心决策。</li>
+                        </ul>
+
+                        <div class="tags-container">
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">团队队长</span><span class="skill-tag-level">精通</span></div>
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">统筹决策</span><span class="skill-tag-level grey">熟练</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="section-title" id="experience" style="margin-top: 60px;">校园经历</h2>
+
+        <!-- 拨盘时光轴容器：校园经历 -->
+        <div class="dial-timeline-container" id="campus-experience-container">
+            <!-- 机械旋钮 -->
+            <div class="dial-wrapper">
+                <canvas id="dial-particle-canvas"></canvas>
+                <div class="dial-knob" id="dial-knob">
+                    <div class="dial-inner"></div>
+                    <div class="dial-pointer"></div>
+                </div>
+            </div>
+
+            <!-- 横向排列的弧形卡片区 -->
+            <div class="dial-cards">
+                <div class="list-item arc-card-0" onclick="flipCard(this)">
+                    <div class="item-icon brake-element">21</div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-title brake-element">“21世纪杯”演讲比赛筹备</div>
+                            <div class="item-subtitle brake-element">核心联络官 · 2026.03 - 2026.04</div>
+                        </div>
+
+                        <ul class="detailed-content">
+                            <li>面对仅3天的筹备期，主动请缨，在72小时内打通全院宣发链路并完成赛前组织工作。</li>
+                            <li>跨院系邀请研究生嘉宾提升赛事规格，联动各年级长实现通知精准覆盖，搭建第二课堂报名通道。</li>
+                            <li>制定标准化执行分工表，统筹收集选手信息。最终实现赛事零延误启动。</li>
+                        </ul>
+
+                        <div class="tags-container">
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">高压调度</span><span class="skill-tag-level">精通</span></div>
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">资源协调</span><span class="skill-tag-level grey">熟练</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list-item arc-card-1" onclick="flipCard(this)">
+                    <div class="item-icon brake-element">NY</div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-title brake-element">院元旦晚会幕后统筹</div>
+                            <div class="item-subtitle brake-element">学习部成员 · 2025.12</div>
+                        </div>
+
+                        <ul class="detailed-content">
+                            <li>参与幕后收音工作，主动联系负责人并协调组内话筒安排。</li>
+                            <li>演出中负责交接回收话筒，提前协助人员穿戴调试，保障晚会顺利进行。</li>
+                        </ul>
+
+                        <div class="tags-container">
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">现场执行</span><span class="skill-tag-level">精通</span></div>
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">沟通协调</span><span class="skill-tag-level grey">熟练</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="list-item arc-card-2" onclick="flipCard(this)">
+                    <div class="item-icon brake-element">CA</div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <div class="item-title brake-element">综测加分统计工作</div>
+                            <div class="item-subtitle brake-element">数据统筹 · 2026.02</div>
+                        </div>
+
+                        <ul class="detailed-content">
+                            <li>研读评分细则，核对查漏提交材料。</li>
+                            <li>整理填写认证表格，高质量按时完成部门工作，确保整体工作顺利进行。</li>
+                        </ul>
+
+                        <div class="tags-container">
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">数据处理</span><span class="skill-tag-level">精通</span></div>
+                            <div class="skill-tag brake-element"><span class="skill-tag-name">严谨细致</span><span class="skill-tag-level grey">熟练</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 拨盘时光轴逻辑 (Dial Timeline Interactive Pointer) ---
+        const dialKnob = document.getElementById('dial-knob');
+        const arcCards = document.querySelectorAll('.dial-cards .list-item');
+        const campusContainer = document.getElementById('campus-experience-container');
+
+        // --- 星环引力粒子系统 (Concentric Ring Particle Engine) ---
+        const dialParticleCanvas = document.getElementById('dial-particle-canvas');
+        const dpCtx2 = dialParticleCanvas ? dialParticleCanvas.getContext('2d') : null;
+        let dpSize = 350;
+        if (dialParticleCanvas) {
+            dialParticleCanvas.width = dpSize;
+            dialParticleCanvas.height = dpSize;
+        }
+
+        class DialParticle {
+            constructor() {
+                this.angle = Math.random() * Math.PI * 2;
+                // 调整半径为 75~105，使其成为紧贴旋钮边缘的完美同心圆环
+                this.radius = 75 + Math.random() * 30; 
+                this.speed = 0.005 + Math.random() * 0.015; // 公转速度
+                this.x = dpSize / 2 + Math.cos(this.angle) * this.radius;
+                // 去掉之前的 * 0.3 椭圆压缩，变为标准的正圆(同心圆)
+                this.y = dpSize / 2 + Math.sin(this.angle) * this.radius; 
+                this.vx = 0;
+                this.vy = 0;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.spring = 0.02 + Math.random() * 0.04; // 吸回轨道的引力系数
+                this.friction = 0.85 + Math.random() * 0.08; // 太空阻力
+                this.color = Math.random() > 0.5 ? 'rgba(56, 189, 248, 0.8)' : 'rgba(226, 232, 240, 0.6)';
+            }
+            update() {
+                this.angle += this.speed;
+                // 实时计算目标同心圆轨道位置
+                let tx = dpSize / 2 + Math.cos(this.angle) * this.radius;
+                let ty = dpSize / 2 + Math.sin(this.angle) * this.radius; // 标准圆轨道
+
+                // 应用物理抛掷速度
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx *= this.friction;
+                this.vy *= this.friction;
+
+                // 受到轨道引力拉扯，逐渐归位
+                this.x += (tx - this.x) * this.spring;
+                this.y += (ty - this.y) * this.spring;
+            }
+            draw(ctx) {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            disrupt(strength) {
+                // 粒子受扰动向外或随机爆炸溅射
+                let blastAngle = Math.random() * Math.PI * 2;
+                this.vx += Math.cos(blastAngle) * strength * (Math.random() + 0.5);
+                this.vy += Math.sin(blastAngle) * strength * (Math.random() + 0.5);
+            }
+        }
+
+        const dialParticles = Array.from({length: 150}, () => new DialParticle());
+        
+        function renderDialParticles() {
+            if (!dpCtx2) return;
+            dpCtx2.clearRect(0, 0, dpSize, dpSize);
+            
+            // 去掉了之前画布整体倾斜的代码，直接渲染平面的同心圆粒子
+            dialParticles.forEach(p => {
+                p.update();
+                p.draw(dpCtx2);
+            });
+            
+            requestAnimationFrame(renderDialParticles);
+        }
+        if (dialParticleCanvas) renderDialParticles();
+
+        let lastDialAngle = null;
+
+        function updateDialPointer(targetCard) {
+            if (!dialKnob) return;
+            const knobRect = dialKnob.getBoundingClientRect();
+            const cardRect = targetCard.getBoundingClientRect();
+
+            // 计算旋钮中心点
+            const knobCenterY = knobRect.top + knobRect.height / 2;
+            const knobCenterX = knobRect.left + knobRect.width / 2;
+
+            // 计算目标卡片中心点
+            const cardCenterY = cardRect.top + cardRect.height / 2;
+            const cardLeftX = cardRect.left; // 指针只需指向卡片的左侧边缘
+
+            // atan2 算出弧度，转为角度
+            let angleDeg = Math.atan2(cardCenterY - knobCenterY, cardLeftX - knobCenterX) * (180 / Math.PI);
+            
+            // 移动端排版特殊处理（旋钮在上，卡片在下）
+            if (window.innerWidth <= 768) {
+                angleDeg = Math.atan2(cardRect.top - knobCenterY, cardCenterY - knobCenterX) * (180 / Math.PI);
+            }
+
+            // 平滑旋转旋钮
+            dialKnob.style.transform = `rotate(${angleDeg}deg)`;
+
+            // --- 侦测角速度以扰乱星环 ---
+            if (lastDialAngle !== null) {
+                let diff = Math.abs(angleDeg - lastDialAngle);
+                if (diff > 180) diff = 360 - diff; // 处理 360 度越界问题
+                
+                if (diff > 2) {
+                    // 转动幅度越大，爆破力量（扰乱强度）越猛
+                    let strength = Math.min(diff * 0.4, 25);
+                    dialParticles.forEach(p => {
+                        p.disrupt(strength);
+                    });
+                }
+            }
+            lastDialAngle = angleDeg;
+        }
+
+        // 为每个校园经历方框绑定悬停事件
+        arcCards.forEach(card => {
+            card.addEventListener('mouseenter', () => updateDialPointer(card));
+        });
+
+        // 鼠标离开整个板块时，让旋钮恢复水平位置
+        if (campusContainer) {
+            campusContainer.addEventListener('mouseleave', () => {
+                if (dialKnob && window.innerWidth > 768) {
+                    dialKnob.style.transform = `rotate(0deg)`;
+                }
+            });
+        }
+
+
+        // --- 椭圆滚播效果 (Elliptical 3D Carousel) ---
+        const projectCarousel = document.getElementById('project-carousel');
+        const ellipticalWrappers = projectCarousel.querySelectorAll('.elliptical-wrapper');
+        
+        let carouselAutoScrollSpeed = 0.5; 
+        let autoScrollDir = 1;
+        let carouselHovered = false;
+        let carouselUserScrolling = false;
+        let carouselScrollTimeout;
+
+        function updateEllipticalCarousel() {
+            const containerCenter = projectCarousel.scrollLeft + projectCarousel.clientWidth / 2;
+
+            ellipticalWrappers.forEach(wrapper => {
+                const wrapperCenter = wrapper.offsetLeft + wrapper.offsetWidth / 2;
+                const diff = wrapperCenter - containerCenter;
+                const maxDiff = projectCarousel.clientWidth / 1.2; 
+                let ratio = diff / maxDiff;
+
+                ratio = Math.max(-1.5, Math.min(1.5, ratio));
+
+                const rotateY = ratio * -45; 
+                const translateZ = -Math.pow(Math.abs(ratio), 1.2) * 200; 
+                const translateX = ratio * -30; 
+                const opacity = 1 - Math.abs(ratio) * 0.3; 
+
+                wrapper.style.transform = `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg)`;
+                wrapper.style.opacity = Math.max(0.2, opacity);
+                wrapper.style.zIndex = 100 - Math.abs(Math.round(ratio * 100));
+            });
+        }
+
+        function carouselAutoScroll() {
+            if (!carouselHovered && !carouselUserScrolling) {
+                projectCarousel.scrollLeft += carouselAutoScrollSpeed * autoScrollDir;
+
+                if (projectCarousel.scrollLeft >= projectCarousel.scrollWidth - projectCarousel.clientWidth - 1) {
+                    autoScrollDir = -1;
+                } else if (projectCarousel.scrollLeft <= 1) {
+                    autoScrollDir = 1;
+                }
+            }
+            requestAnimationFrame(carouselAutoScroll);
+        }
+
+        projectCarousel.addEventListener('scroll', updateEllipticalCarousel);
+        projectCarousel.addEventListener('mouseenter', () => carouselHovered = true);
+        projectCarousel.addEventListener('mouseleave', () => carouselHovered = false);
+
+        updateEllipticalCarousel();
+        requestAnimationFrame(carouselAutoScroll);
+
+
+        // --- 点击卡片：多页连续翻落 & 黑底白字反转逻辑 ---
+        function flipCard(card) {
+            if (card.classList.contains('is-flipping')) return;
+            
+            const detailedContent = card.querySelector('.detailed-content');
+            if (!detailedContent) return;
+
+            const isCurrentlyFlipped = card.classList.contains('flipped-state');
+            
+            card.classList.add('is-flipping');
+            card.classList.add('split-flipping'); 
+
+            const numFlaps = 10; 
+            const duration = 1000; 
+            
+            const flaps = [];
+            for(let i = 0; i < numFlaps; i++) {
+                const flap = document.createElement('div');
+                flap.className = 'flip-flap';
+                
+                if (isCurrentlyFlipped) {
+                    flap.style.backgroundColor = '#0f172a';
+                    flap.style.backgroundImage = 'none';
+                }
+                
+                const interval = (duration - 300) / (numFlaps - 1);
+                const delay = i * interval;
+                
+                flap.style.animation = `flapDownAnim 300ms cubic-bezier(0.4, 0, 0.8, 1) forwards`;
+                flap.style.animationDelay = `${delay}ms`;
+                card.appendChild(flap);
+                flaps.push(flap);
+            }
+
+            const topElements = card.querySelectorAll('.item-icon, .item-header, .tags-container');
+
+            if (!isCurrentlyFlipped) {
+                topElements.forEach(el => {
+                    el.style.transition = 'opacity 0.2s ease';
+                    el.style.opacity = '0';
+                });
+
+                setTimeout(() => {
+                    topElements.forEach(el => el.style.display = 'none');
+                    card.classList.add('flipped-state');
+                }, 300);
+
+                setTimeout(() => {
+                    detailedContent.style.display = 'block';
+                    void detailedContent.offsetWidth; 
+                    detailedContent.style.opacity = '1';
+                }, duration);
+
+            } else {
+                detailedContent.style.opacity = '0';
+                
+                setTimeout(() => {
+                    detailedContent.style.display = 'none';
+                    card.classList.remove('flipped-state');
+                    topElements.forEach(el => el.style.display = ''); 
+                }, 300);
+
+                setTimeout(() => {
+                    topElements.forEach(el => el.style.opacity = '1');
+                }, duration);
+            }
+
+            setTimeout(() => {
+                card.classList.remove('split-flipping');
+                card.classList.remove('is-flipping');
+                flaps.forEach(f => f.remove());
+            }, duration + 100); 
+        }
+
+        // --- 汽车急刹入场动画逻辑 ---
+        const scrollContainersForBrake = document.querySelectorAll('.horizontal-scroll-container, .dial-cards');
+        
+        const brakeObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const container = entry.target;
+                    const cards = container.querySelectorAll('.list-item');
+                    
+                    cards.forEach((card, cardIndex) => {
+                        const elements = card.querySelectorAll('.brake-element');
+                        elements.forEach((el, elIndex) => {
+                            const delay = (cardIndex * 0.15) + (elIndex * 0.1);
+                            el.style.animationDelay = `${delay}s`;
+                            el.classList.add('active-brake');
+                        });
+                    });
+                    
+                    observer.unobserve(container);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        scrollContainersForBrake.forEach(container => {
+            brakeObserver.observe(container);
+        });
+
+        // --- 横向滚动：鼠标滚轮映射 ---
+        const scrollContainers = document.querySelectorAll('.horizontal-scroll-container');
+        
+        scrollContainers.forEach(container => {
+            container.addEventListener('wheel', (e) => {
+                const isScrollable = container.scrollWidth > container.clientWidth;
+                if (!isScrollable) return;
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+                const atLeftEdge = container.scrollLeft <= 0;
+                const atRightEdge = container.scrollLeft + container.clientWidth >= container.scrollWidth - 1;
+
+                if ((atLeftEdge && e.deltaY < 0) || (atRightEdge && e.deltaY > 0)) {
+                    return; 
+                }
+
+                e.preventDefault();
+                container.scrollLeft += e.deltaY;
+                
+                if (container.id === 'project-carousel') {
+                    carouselUserScrolling = true;
+                    clearTimeout(carouselScrollTimeout);
+                    carouselScrollTimeout = setTimeout(() => carouselUserScrolling = false, 1500);
+                }
+            }, { passive: false });
+        });
+
+        // --- 全局粒子与水波流体系统 ---
+        const pCanvas = document.getElementById('particle-canvas');
+        const pCtx = pCanvas.getContext('2d');
+        let pWidth = pCanvas.width = window.innerWidth;
+        let pHeight = pCanvas.height = window.innerHeight;
+        const particles = [];
+
+        window.addEventListener('resize', () => {
+            pWidth = pCanvas.width = window.innerWidth;
+            pHeight = pCanvas.height = window.innerHeight;
+        });
+
+        class WaterSystem {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.ctx = canvas.getContext('2d');
+                this.springs = [];
+                this.numSprings = 40;
+                this.targetHeight = 0; 
+                this.k = 0.025;        
+                this.damp = 0.05;      
+                this.spread = 0.15;    
+                
+                this.resize();
+                for(let i=0; i<this.numSprings; i++){
+                    this.springs.push({ height: this.targetHeight, velocity: 0 });
+                }
+            }
+
+            resize() {
+                this.width = this.canvas.offsetWidth;
+                this.height = this.canvas.offsetHeight;
+                this.canvas.width = this.width;
+                this.canvas.height = this.height;
+            }
+
+            addVolume(amount) {
+                this.targetHeight = Math.min(this.height * 0.85, this.targetHeight + amount);
+            }
+
+            splash(x, intensity) {
+                let index = Math.floor((x / this.width) * this.numSprings);
+                if (index >= 0 && index < this.numSprings) {
+                    this.springs[index].velocity += intensity;
+                }
+            }
+
+            update() {
+                for (let i = 0; i < this.numSprings; i++) {
+                    let s = this.springs[i];
+                    let a = -this.k * (s.height - this.targetHeight) - this.damp * s.velocity;
+                    s.velocity += a;
+                    s.height += s.velocity;
+                }
+
+                let leftDeltas = new Array(this.numSprings).fill(0);
+                let rightDeltas = new Array(this.numSprings).fill(0);
+
+                for (let j = 0; j < 4; j++) {
+                    for (let i = 0; i < this.numSprings; i++) {
+                        if (i > 0) {
+                            leftDeltas[i] = this.spread * (this.springs[i].height - this.springs[i - 1].height);
+                            this.springs[i - 1].velocity += leftDeltas[i];
+                        }
+                        if (i < this.numSprings - 1) {
+                            rightDeltas[i] = this.spread * (this.springs[i].height - this.springs[i + 1].height);
+                            this.springs[i + 1].velocity += rightDeltas[i];
+                        }
+                    }
+                    for (let i = 0; i < this.numSprings; i++) {
+                        if (i > 0) this.springs[i - 1].height += leftDeltas[i];
+                        if (i < this.numSprings - 1) this.springs[i + 1].height += rightDeltas[i];
+                    }
+                }
+            }
+
+            draw() {
+                this.ctx.clearRect(0, 0, this.width, this.height);
+                if (this.targetHeight <= 0 && this.springs.every(s => Math.abs(s.height) < 0.5)) return;
+
+                this.ctx.fillStyle = 'rgba(15, 23, 42, 0.08)'; 
+                this.ctx.beginPath();
+                this.ctx.moveTo(0, this.height);
+                for (let i = 0; i < this.numSprings; i++) {
+                    let x = (i / (this.numSprings - 1)) * this.width;
+                    let y = this.height - this.springs[i].height;
+                    this.ctx.lineTo(x, y);
+                }
+                this.ctx.lineTo(this.width, this.height);
+                this.ctx.closePath();
+                this.ctx.fill();
+                
+                this.ctx.beginPath();
+                for (let i = 0; i < this.numSprings; i++) {
+                    let x = (i / (this.numSprings - 1)) * this.width;
+                    let y = this.height - this.springs[i].height;
+                    if(i === 0) this.ctx.moveTo(x, y);
+                    else this.ctx.lineTo(x, y);
+                }
+                this.ctx.strokeStyle = 'rgba(15, 23, 42, 0.2)';
+                this.ctx.lineWidth = 2;
+                this.ctx.stroke();
+            }
+        }
+
+        const statCards = [];
+        document.querySelectorAll('.stat-card').forEach(card => {
+            const canvas = card.querySelector('.water-canvas');
+            const water = new WaterSystem(canvas);
+            statCards.push({ card, water, rect: card.getBoundingClientRect() });
+
+            const updateRect = () => { statCards[statCards.length-1].rect = card.getBoundingClientRect(); };
+            window.addEventListener('resize', () => { water.resize(); updateRect(); });
+            window.addEventListener('scroll', () => { updateRect(); });
+
+            card.addEventListener('mouseenter', e => {
+                const r = card.getBoundingClientRect();
+                water.splash(e.clientX - r.left, -30); 
+            });
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                water.splash(e.clientX - r.left, e.movementY * 0.8); 
+            });
+        });
+
+        function spawnParticles(x, y, hitVx, hitVy) {
+            let count = Math.floor(Math.abs(hitVx) + Math.abs(hitVy));
+            count = Math.min(count, 30); 
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 10 + hitVx * 0.4,
+                    vy: (Math.random() - 0.5) * 10 + hitVy * 0.4,
+                    size: Math.random() * 3 + 2,
+                    life: 1.0,
+                    decay: Math.random() * 0.01 + 0.005 
+                });
+            }
+        }
+
+        // --- 黑球物理引擎逻辑 ---
+
+        const hero = document.getElementById('hero');
+        const ball = document.getElementById('ball');
+        const mask = document.getElementById('mask');
+
+        let radius = getComputedStyle(document.documentElement).getPropertyValue('--radius-ball').replace('px', '') * 1;
+        let ballX = radius * 1.5; 
+        let ballY = radius * 1.5; 
+        let vx = window.innerWidth > 768 ? 10 : 5; 
+        let vy = 0;               
+        const gravity = 0.6;      
+        const bounce = -0.75;     
+        const friction = 0.99;    
+        
+        let isDragging = false;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+        
+        window.addEventListener('resize', () => {
+            radius = getComputedStyle(document.documentElement).getPropertyValue('--radius-ball').replace('px', '') * 1;
+        });
+
+        function update() {
+            if (!isDragging) {
+                vy += gravity;
+                ballX += vx;
+                ballY += vy;
+
+                const rect = hero.getBoundingClientRect();
+
+                if (ballY + radius > rect.height) {
+                    ballY = rect.height - radius;
+                    if (Math.abs(vy) > 1) spawnParticles(ballX, ballY + radius, vx, -vy); 
+                    vy *= bounce;
+                    vx *= friction; 
+                    if (Math.abs(vy) < 1.5) vy = 0;
+                }
+                
+                if (ballX + radius > rect.width) {
+                    ballX = rect.width - radius;
+                    if (Math.abs(vx) > 1) spawnParticles(ballX + radius, ballY, -vx, vy); 
+                    vx *= bounce;
+                } 
+                else if (ballX - radius < 0) {
+                    ballX = radius;
+                    if (Math.abs(vx) > 1) spawnParticles(ballX - radius, ballY, -vx, vy); 
+                    vx *= bounce;
+                }
+            }
+
+            ball.style.transform = `translate(${ballX - radius}px, ${ballY - radius}px)`;
+            mask.style.clipPath = `circle(${radius}px at ${ballX}px ${ballY}px)`;
+            mask.style.webkitClipPath = `circle(${radius}px at ${ballX}px ${ballY}px)`;
+            
+            pCtx.clearRect(0, 0, pWidth, pHeight);
+            pCtx.fillStyle = '#0f172a'; 
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.vy += gravity * 0.5; 
+                p.x += p.vx;
+                p.y += p.vy;
+                p.life -= p.decay;
+
+                let drawY = p.y - window.scrollY; 
+
+                pCtx.globalAlpha = Math.max(0, p.life);
+                pCtx.beginPath();
+                pCtx.arc(p.x, drawY, p.size, 0, Math.PI * 2);
+                pCtx.fill();
+
+                let hitCard = false;
+                if (p.vy > 0 && drawY > 0 && drawY < pHeight) {
+                    for (let j = 0; j < statCards.length; j++) {
+                        let cRect = statCards[j].card.getBoundingClientRect();
+                        if (p.x > cRect.left && p.x < cRect.right && drawY > cRect.top && drawY < cRect.bottom) {
+                            statCards[j].water.splash(p.x - cRect.left, Math.max(10, p.vy * 1.5));
+                            statCards[j].water.addVolume(1.5);
+                            hitCard = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (hitCard || p.life <= 0 || drawY > pHeight) {
+                    particles.splice(i, 1);
+                }
+            }
+            pCtx.globalAlpha = 1.0;
+
+            statCards.forEach(sys => {
+                sys.water.update();
+                sys.water.draw();
+            });
+
+            requestAnimationFrame(update);
+        }
+        
+        requestAnimationFrame(update);
+
+        function startDrag(e) {
+            isDragging = true;
+            ball.style.cursor = 'grabbing';
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const rect = hero.getBoundingClientRect();
+            dragOffsetX = clientX - rect.left - ballX;
+            dragOffsetY = clientY - rect.top - ballY;
+            vx = 0; vy = 0;
+            if(e.cancelable) e.preventDefault(); 
+        }
+
+        function doDrag(e) {
+            if (!isDragging) return;
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const rect = hero.getBoundingClientRect();
+            
+            let targetX = clientX - rect.left - dragOffsetX;
+            let targetY = clientY - rect.top - dragOffsetY;
+            
+            targetX = Math.max(radius, Math.min(rect.width - radius, targetX));
+            targetY = Math.max(radius, Math.min(rect.height - radius, targetY));
+            
+            vx = targetX - ballX;
+            vy = targetY - ballY;
+            ballX = targetX;
+            ballY = targetY;
+            
+            if(e.cancelable) e.preventDefault(); 
+        }
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            ball.style.cursor = 'grab';
+            vx = Math.max(-30, Math.min(30, vx));
+            vy = Math.max(-30, Math.min(30, vy));
+        }
+
+        ball.addEventListener('mousedown', startDrag);
+        window.addEventListener('mousemove', doDrag, { passive: false });
+        window.addEventListener('mouseup', endDrag);
+        
+        ball.addEventListener('touchstart', startDrag, { passive: false });
+        window.addEventListener('touchmove', doDrag, { passive: false });
+        window.addEventListener('touchend', endDrag);
+
+        window.addEventListener('scroll', () => {
+            statCards.forEach(sys => {
+                sys.rect = sys.card.getBoundingClientRect();
+            });
+        });
+    </script>
+</body>
+</html>
