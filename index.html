@@ -188,7 +188,7 @@
             overflow: hidden;
             box-shadow: 0 10px 30px -10px rgba(0,0,0,0.03);
             transition: transform 0.3s ease;
-            cursor: crosshair;
+            
         }
 
         .stat-card:hover {
@@ -201,17 +201,7 @@
             position: relative;
             z-index: 1;
             pointer-events: none;
-        }
-
-        .water-canvas {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
+        }
 
         .stat-card h3 {
             font-size: 32px;
@@ -659,19 +649,16 @@
         <!-- 数据卡片 -->
         <div class="stats-row">
             <div class="stat-card" id="card-1">
-                <canvas class="water-canvas"></canvas>
                 <div class="stat-content">
                     <h3>11 / 143</h3><p>上学年专业绩点排名</p>
                 </div>
             </div>
             <div class="stat-card" id="card-2">
-                <canvas class="water-canvas"></canvas>
                 <div class="stat-content">
                     <h3>国家励志奖学金</h3><p>本学期获得</p>
                 </div>
             </div>
             <div class="stat-card" id="card-3">
-                <canvas class="water-canvas"></canvas>
                 <div class="stat-content">
                     <h3>2 项</h3><p>开发项目</p>
                 </div>
@@ -688,17 +675,17 @@
                     <div class="item-subtitle">本科 · 软件工程（数智空间） · 2025.09 - 2029.06</div>
                 </div>
                 <div class="tags-container">
-                    <div class="skill-tag"><span class="skill-tag-name">程序设计基础</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">Python</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">数据结构</span></div>
                     <div class="skill-tag"><span class="skill-tag-name">面向对象程序设计</span></div>
-                    <div class="skill-tag"><span class="skill-tag-name">计算机科学导论</span></div>
-                    <div class="skill-tag"><span class="skill-tag-name">高等数学</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">程序设计基础</span></div>
                     <div class="skill-tag"><span class="skill-tag-name">线性代数</span></div>
-                    <div class="skill-tag"><span class="skill-tag-name">离散数学</span></div><div class="skill-tag"><span class="skill-tag-name">Python</span></div><div class="skill-tag"><span class="skill-tag-name">数智空间设计</span></div><div class="skill-tag"><span class="skill-tag-name">数智建模技术</span></div><div class="skill-tag"><span class="skill-tag-name">数据结构</span></div><div class="skill-tag"><span class="skill-tag-name">数字逻辑</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">数智建模技术</span></div>
                 </div>
             </div>
         </div>
 
-        <p><a href="mailto:moxue2026@163.com">邮件联系</a></p><h2 class="section-title" id="development" style="margin-top:60px">开发项目</h2><div class="development-cards"><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">RAG</div><div class="item-content"><div class="item-header"><div class="item-title">Local PDF Chat RAG</div><div class="item-subtitle">二次开发 · 2026.10–2026.12</div></div><ul class="detailed-content"><li>将 PDF 解析切换为 pdfplumber，保留页码并关联答案引用。</li><li>用 DeepSeek API 提取结构化事实，对不同来源做一致、冲突或信息不足的判断。</li><li>改进入库和 FAISS／BM25 双索引流程，补充引用原文与来源校验。</li></ul><div class="tags-container">Python · PDF 问答 · 事实核验</div></div></div></div><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">GAME</div><div class="item-content"><div class="item-header"><div class="item-title">飞机大战</div><div class="item-subtitle">单人模式 · 2026.02</div></div><ul class="detailed-content"><li>用 HTML、CSS 和 JavaScript 制作网页游戏，借助 AI 编程工具进行两轮迭代。</li><li>增加不同战机样式，调试移动范围、操作卡顿及页面跳转。</li><li><a style="color:#7dd3fc" href="games/airplane/index.html" onclick="event.stopPropagation()">试玩单人模式</a></li></ul><div class="tags-container"><a href="games/airplane/index.html" onclick="event.stopPropagation()">试玩单人模式</a></div></div></div></div></div><h2 class="section-title" id="projects" style="margin-top:60px">竞赛与方案</h2>
+        <p>联系邮箱 <span id="contact-email">moxue2026@163.com</span> <button type="button" id="copy-email">复制邮箱</button> <span id="copy-status" role="status"></span></p><h2 class="section-title" id="development" style="margin-top:60px">开发项目</h2><div class="development-cards"><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">RAG</div><div class="item-content"><div class="item-header"><div class="item-title">Local PDF Chat RAG</div><div class="item-subtitle">二次开发 · 2026.10–2026.12</div></div><ul class="detailed-content"><li>将 PDF 解析切换为 pdfplumber，保留页码并关联答案引用。</li><li>用 DeepSeek API 提取结构化事实，对不同来源做一致、冲突或信息不足的判断。</li><li>改进入库和 FAISS／BM25 双索引流程，补充引用原文与来源校验。</li></ul><div class="tags-container">Python · PDF 问答 · 事实核验</div></div></div></div><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">GAME</div><div class="item-content"><div class="item-header"><div class="item-title">飞机大战</div><div class="item-subtitle">单人模式 · 2026.02</div></div><ul class="detailed-content"><li>用 HTML、CSS 和 JavaScript 制作网页游戏，借助 AI 编程工具进行两轮迭代。</li><li>增加不同战机样式，调试移动范围、操作卡顿及页面跳转。</li><li><a style="color:#7dd3fc" href="games/airplane/index.html" onclick="event.stopPropagation()">试玩单人模式</a></li></ul><div class="tags-container"><a href="games/airplane/index.html" onclick="event.stopPropagation()">试玩单人模式</a></div></div></div></div></div><h2 class="section-title" id="projects" style="margin-top:60px">竞赛与方案</h2>
 
         <!-- 横向椭圆滚动容器：项目经历 -->
         <div class="horizontal-scroll-container elliptical-container" id="project-carousel"><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">RB</div><div class="item-content"><div class="item-header"><div class="item-title">先进机器人及仿真技术大赛</div><div class="item-subtitle">省赛二等奖 · 国赛三等奖 · 2025.11</div></div><ul class="detailed-content"><li>省赛阶段围绕膝关节康复装备查阅论文，为初步方案中的功能创新点找依据。</li><li>国赛阶段参与筛选整合功能，完善项目方案书及 PPT 的演示逻辑。</li></ul><div class="tags-container">创新赛道 · 技术调研</div></div></div></div>
@@ -1180,119 +1167,6 @@
             pHeight = pCanvas.height = window.innerHeight;
         });
 
-        class WaterSystem {
-            constructor(canvas) {
-                this.canvas = canvas;
-                this.ctx = canvas.getContext('2d');
-                this.springs = [];
-                this.numSprings = 40;
-                this.targetHeight = 0; 
-                this.k = 0.025;        
-                this.damp = 0.05;      
-                this.spread = 0.15;    
-                
-                this.resize();
-                for(let i=0; i<this.numSprings; i++){
-                    this.springs.push({ height: this.targetHeight, velocity: 0 });
-                }
-            }
-
-            resize() {
-                this.width = this.canvas.offsetWidth;
-                this.height = this.canvas.offsetHeight;
-                this.canvas.width = this.width;
-                this.canvas.height = this.height;
-            }
-
-            addVolume(amount) {
-                this.targetHeight = Math.min(this.height * 0.85, this.targetHeight + amount);
-            }
-
-            splash(x, intensity) {
-                let index = Math.floor((x / this.width) * this.numSprings);
-                if (index >= 0 && index < this.numSprings) {
-                    this.springs[index].velocity += intensity;
-                }
-            }
-
-            update() {
-                for (let i = 0; i < this.numSprings; i++) {
-                    let s = this.springs[i];
-                    let a = -this.k * (s.height - this.targetHeight) - this.damp * s.velocity;
-                    s.velocity += a;
-                    s.height += s.velocity;
-                }
-
-                let leftDeltas = new Array(this.numSprings).fill(0);
-                let rightDeltas = new Array(this.numSprings).fill(0);
-
-                for (let j = 0; j < 4; j++) {
-                    for (let i = 0; i < this.numSprings; i++) {
-                        if (i > 0) {
-                            leftDeltas[i] = this.spread * (this.springs[i].height - this.springs[i - 1].height);
-                            this.springs[i - 1].velocity += leftDeltas[i];
-                        }
-                        if (i < this.numSprings - 1) {
-                            rightDeltas[i] = this.spread * (this.springs[i].height - this.springs[i + 1].height);
-                            this.springs[i + 1].velocity += rightDeltas[i];
-                        }
-                    }
-                    for (let i = 0; i < this.numSprings; i++) {
-                        if (i > 0) this.springs[i - 1].height += leftDeltas[i];
-                        if (i < this.numSprings - 1) this.springs[i + 1].height += rightDeltas[i];
-                    }
-                }
-            }
-
-            draw() {
-                this.ctx.clearRect(0, 0, this.width, this.height);
-                if (this.targetHeight <= 0 && this.springs.every(s => Math.abs(s.height) < 0.5)) return;
-
-                this.ctx.fillStyle = 'rgba(15, 23, 42, 0.08)'; 
-                this.ctx.beginPath();
-                this.ctx.moveTo(0, this.height);
-                for (let i = 0; i < this.numSprings; i++) {
-                    let x = (i / (this.numSprings - 1)) * this.width;
-                    let y = this.height - this.springs[i].height;
-                    this.ctx.lineTo(x, y);
-                }
-                this.ctx.lineTo(this.width, this.height);
-                this.ctx.closePath();
-                this.ctx.fill();
-                
-                this.ctx.beginPath();
-                for (let i = 0; i < this.numSprings; i++) {
-                    let x = (i / (this.numSprings - 1)) * this.width;
-                    let y = this.height - this.springs[i].height;
-                    if(i === 0) this.ctx.moveTo(x, y);
-                    else this.ctx.lineTo(x, y);
-                }
-                this.ctx.strokeStyle = 'rgba(15, 23, 42, 0.2)';
-                this.ctx.lineWidth = 2;
-                this.ctx.stroke();
-            }
-        }
-
-        const statCards = [];
-        document.querySelectorAll('.stat-card').forEach(card => {
-            const canvas = card.querySelector('.water-canvas');
-            const water = new WaterSystem(canvas);
-            statCards.push({ card, water, rect: card.getBoundingClientRect() });
-
-            const updateRect = () => { statCards[statCards.length-1].rect = card.getBoundingClientRect(); };
-            window.addEventListener('resize', () => { water.resize(); updateRect(); });
-            window.addEventListener('scroll', () => { updateRect(); });
-
-            card.addEventListener('mouseenter', e => {
-                const r = card.getBoundingClientRect();
-                water.splash(e.clientX - r.left, -30); 
-            });
-            card.addEventListener('mousemove', e => {
-                const r = card.getBoundingClientRect();
-                water.splash(e.clientX - r.left, e.movementY * 0.8); 
-            });
-        });
-
         function spawnParticles(x, y, hitVx, hitVy) {
             let count = Math.floor(Math.abs(hitVx) + Math.abs(hitVy));
             count = Math.min(count, 30); 
@@ -1381,29 +1255,13 @@
                 pCtx.arc(p.x, drawY, p.size, 0, Math.PI * 2);
                 pCtx.fill();
 
-                let hitCard = false;
-                if (p.vy > 0 && drawY > 0 && drawY < pHeight) {
-                    for (let j = 0; j < statCards.length; j++) {
-                        let cRect = statCards[j].card.getBoundingClientRect();
-                        if (p.x > cRect.left && p.x < cRect.right && drawY > cRect.top && drawY < cRect.bottom) {
-                            statCards[j].water.splash(p.x - cRect.left, Math.max(10, p.vy * 1.5));
-                            statCards[j].water.addVolume(1.5);
-                            hitCard = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (hitCard || p.life <= 0 || drawY > pHeight) {
+                if (p.life <= 0 || drawY > pHeight) {
                     particles.splice(i, 1);
                 }
             }
             pCtx.globalAlpha = 1.0;
 
-            statCards.forEach(sys => {
-                sys.water.update();
-                sys.water.draw();
-            });
+
 
             requestAnimationFrame(update);
         }
@@ -1459,10 +1317,15 @@
         window.addEventListener('touchmove', doDrag, { passive: false });
         window.addEventListener('touchend', endDrag);
 
-        window.addEventListener('scroll', () => {
-            statCards.forEach(sys => {
-                sys.rect = sys.card.getBoundingClientRect();
-            });
+
+    document.getElementById('copy-email').addEventListener('click', async () => {
+            const status = document.getElementById('copy-status');
+            try {
+                await navigator.clipboard.writeText(document.getElementById('contact-email').textContent);
+                status.textContent = '已复制';
+            } catch {
+                status.textContent = '请选中邮箱并手动复制';
+            }
         });
     </script>
 </body>

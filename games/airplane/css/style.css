@@ -1,0 +1,708 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+    color: #ffffff;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    max-height: 900px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-menu {
+    text-align: center;
+    z-index: 100;
+}
+
+.game-title {
+    font-size: 64px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #00ffff;
+    text-shadow: 
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff,
+        0 0 80px #00ffff;
+    animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 
+            0 0 5px #00ffff,
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 40px #00ffff,
+            0 0 80px #00ffff;
+    }
+    to {
+        text-shadow: 
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 40px #00ffff,
+            0 0 80px #00ffff,
+            0 0 120px #00ffff;
+    }
+}
+
+.game-subtitle {
+    font-size: 24px;
+    color: #ff00ff;
+    margin-bottom: 40px;
+    text-shadow: 
+        0 0 5px #ff00ff,
+        0 0 10px #ff00ff,
+        0 0 20px #ff00ff;
+    animation: subtitleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes subtitleGlow {
+    from {
+        text-shadow: 
+            0 0 5px #ff00ff,
+            0 0 10px #ff00ff,
+            0 0 20px #ff00ff;
+    }
+    to {
+        text-shadow: 
+            0 0 10px #ff00ff,
+            0 0 20px #ff00ff,
+            0 0 40px #ff00ff;
+    }
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+    background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.5),
+        inset 0 0 10px rgba(0, 255, 255, 0.1);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #00ffff 0%, #00a0ff 100%);
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.8),
+        inset 0 0 20px rgba(0, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.game-info {
+    color: #888888;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+.game-ui {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.hud {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 2px solid #00ffff;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-label {
+    font-size: 12px;
+    color: #888888;
+    margin-bottom: 5px;
+}
+
+.hud-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+#gameCanvas {
+    flex: 1;
+    background: #000000;
+    border-left: 2px solid #00ffff;
+    border-right: 2px solid #00ffff;
+    box-shadow: 
+        inset 0 0 50px rgba(0, 255, 255, 0.1),
+        0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+.controls-hint {
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border-top: 2px solid #00ffff;
+    text-align: center;
+    color: #888888;
+    font-size: 12px;
+}
+
+.pause-menu,
+.game-over-screen,
+.settings-screen,
+.leaderboard-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    border: 2px solid #00ffff;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 
+        0 0 30px rgba(0, 255, 255, 0.5),
+        inset 0 0 30px rgba(0, 255, 255, 0.1);
+    z-index: 200;
+}
+
+.pause-menu h2,
+.game-over-screen h2,
+.settings-screen h2,
+.leaderboard-screen h2 {
+    font-size: 36px;
+    color: #00ffff;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px #00ffff;
+}
+
+.score-info {
+    margin-bottom: 30px;
+}
+
+.score-info p {
+    font-size: 20px;
+    margin: 10px 0;
+    color: #ffffff;
+}
+
+.score-info span {
+    color: #00ffff;
+    font-weight: bold;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.settings-options {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.setting-item {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.setting-item label {
+    color: #ffffff;
+    font-size: 16px;
+    margin-right: 20px;
+}
+
+.setting-item input[type="range"] {
+    width: 200px;
+    height: 10px;
+    -webkit-appearance: none;
+    background: #333;
+    border-radius: 5px;
+    outline: none;
+}
+
+.setting-item input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #00ffff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px #00ffff;
+}
+
+.setting-item select {
+    padding: 8px 15px;
+    font-size: 16px;
+    color: #ffffff;
+    background: #333;
+    border: 2px solid #00ffff;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+}
+
+.setting-item select option {
+    background: #000;
+    color: #ffffff;
+}
+
+#volumeValue {
+    color: #00ffff;
+    font-weight: bold;
+    margin-left: 10px;
+    min-width: 50px;
+}
+
+.leaderboard-list {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid #00ffff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.leaderboard-item:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+.leaderboard-item .rank {
+    font-size: 18px;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+.leaderboard-item .score {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 48px;
+    }
+    
+    .game-subtitle {
+        font-size: 18px;
+    }
+    
+    button {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+    
+    .hud {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .hud-item {
+        min-width: 60px;
+    }
+    
+    .hud-value {
+        font-size: 18px;
+    }
+}
+
+.multiplayer-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 100;
+    min-width: 400px;
+}
+
+.multiplayer-menu h2 {
+    color: #00ffff;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+.multiplayer-menu .game-info p {
+    color: #ffffff;
+    font-size: 14px;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.achievements-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border: 2px solid #ff00ff;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 100;
+    max-width: 600px;
+    max-height: 700px;
+    overflow-y: auto;
+}
+
+.achievements-screen h2 {
+    color: #ff00ff;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+}
+
+.achievement-progress {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 0, 255, 0.1);
+    border-radius: 5px;
+}
+
+.progress-text {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff00ff, #ff0080);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.achievement-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.achievement-item:hover {
+    background: rgba(255, 0, 255, 0.15);
+    border-color: #ff00ff;
+    transform: scale(1.02);
+}
+
+.achievement-icon {
+    font-size: 48px;
+    margin-right: 20px;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+.achievement-details {
+    flex: 1;
+    text-align: left;
+}
+
+.achievement-name {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.achievement-desc {
+    color: #cccccc;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.achievement-date {
+    color: #888888;
+    font-size: 12px;
+}
+
+.achievement-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #ff00ff;
+    border-radius: 10px;
+    z-index: 1000;
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+.achievement-notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.achievement-notification .achievement-icon {
+    font-size: 36px;
+    margin-right: 15px;
+}
+
+.achievement-notification .achievement-info {
+    flex: 1;
+}
+
+.achievement-notification .achievement-name {
+    color: #ff00ff;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.achievement-notification .achievement-reward {
+    color: #ffff00;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 36px;
+    }
+    
+    .game-subtitle {
+        font-size: 16px;
+    }
+    
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    
+    .pause-menu,
+    .game-over-screen,
+    .settings-screen,
+    .leaderboard-screen {
+        padding: 20px;
+        width: 90%;
+    }
+    
+    .multiplayer-menu,
+    .achievements-screen {
+        padding: 20px;
+        width: 90%;
+        max-height: 80vh;
+    }
+    
+    .achievement-notification {
+        top: 10px;
+        right: 10px;
+        padding: 10px 15px;
+    }
+    
+    .achievement-notification .achievement-icon {
+        font-size: 28px;
+        margin-right: 10px;
+    }
+}
+
+.aircraft-selection {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border: 2px solid #00ffff;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 100;
+    max-width: 1200px;
+    max-height: 800px;
+    overflow-y: auto;
+}
+
+.aircraft-selection h2 {
+    color: #00ffff;
+    font-size: 32px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+.aircraft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.aircraft-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.aircraft-card:hover {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: #00ffff;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+}
+
+.aircraft-card.selected {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: #00ffff;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.7);
+}
+
+.aircraft-image {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.aircraft-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.5));
+}
+
+.aircraft-info h3 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 5px;
+    text-shadow: 0 0 5px #00ffff;
+}
+
+.aircraft-type {
+    color: #00ffff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.aircraft-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: #cccccc;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.stat-value {
+    display: block;
+    color: #00ffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.aircraft-desc {
+    color: #aaaaaa;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .aircraft-selection {
+        padding: 20px;
+        max-width: 95%;
+        max-height: 90vh;
+    }
+    
+    .aircraft-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .aircraft-image {
+        height: 120px;
+    }
+    
+    .aircraft-info h3 {
+        font-size: 20px;
+    }
+    
+    .aircraft-stats {
+        flex-wrap: wrap;
+    }
+}
