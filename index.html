@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>莫雪 | MO XUE</title>
     <style>
         :root {
@@ -590,7 +590,9 @@
         @media (max-width: 768px) {
             :root { --radius-ball: 70px; }
             .navbar { padding: 0 20px; height: 60px; }
-            .nav-links { display: none; }
+            .navbar { height: auto; min-height: 60px; padding-block: 10px; gap: 8px; flex-wrap: wrap; background: white; }
+            .nav-links { gap: 12px; flex-wrap: wrap; }
+            .nav-right { display: none; }
             .stats-row { grid-template-columns: 1fr; gap: 16px; margin-bottom: 40px; }
             .list-item { flex-direction: column; gap: 20px; padding: 24px; }
             
@@ -613,7 +615,11 @@
             .dial-cards .list-item { flex-direction: column; align-items: flex-start; }
             .dial-cards .arc-card-0, .dial-cards .arc-card-1, .dial-cards .arc-card-2 { transform: translateX(0) !important; }
         }
-    </style>
+    .development-cards { display:flex; flex-wrap:wrap; gap:24px; }
+.development-cards .elliptical-wrapper { width:min(100%,340px); height:auto; }
+ @media(max-width:768px) { .section-title { scroll-margin-top:110px; } }
+.development-cards .list-item { min-height:340px; height:auto; cursor:pointer; flex-direction:column; }
+</style>
 </head>
 <body>
 
@@ -622,12 +628,12 @@
         <div class="logo">MO XUE</div>
         <div class="nav-links">
             <a href="#about">教育背景</a>
-            <a href="#projects">项目经历</a>
+            <a href="#development">开发项目</a><a href="#projects">竞赛与方案</a>
             <a href="#experience">校园经历</a>
         </div>
         <div class="nav-right">
             <span>📍 河南</span>
-            <div class="lang-switch">中</div>
+
         </div>
     </nav>
 
@@ -655,22 +661,19 @@
             <div class="stat-card" id="card-1">
                 <canvas class="water-canvas"></canvas>
                 <div class="stat-content">
-                    <h3>3+</h3>
-                    <p>核心竞赛奖项</p>
+                    <h3>11 / 143</h3><p>上学年专业绩点排名</p>
                 </div>
             </div>
             <div class="stat-card" id="card-2">
                 <canvas class="water-canvas"></canvas>
                 <div class="stat-content">
-                    <h3>3项</h3>
-                    <p>校园核心统筹</p>
+                    <h3>国家励志奖学金</h3><p>本学期获得</p>
                 </div>
             </div>
             <div class="stat-card" id="card-3">
                 <canvas class="water-canvas"></canvas>
                 <div class="stat-content">
-                    <h3>100%</h3>
-                    <p>团队行动与执行力</p>
+                    <h3>2 项</h3><p>开发项目</p>
                 </div>
             </div>
         </div>
@@ -690,15 +693,15 @@
                     <div class="skill-tag"><span class="skill-tag-name">计算机科学导论</span></div>
                     <div class="skill-tag"><span class="skill-tag-name">高等数学</span></div>
                     <div class="skill-tag"><span class="skill-tag-name">线性代数</span></div>
-                    <div class="skill-tag"><span class="skill-tag-name">离散数学</span></div>
+                    <div class="skill-tag"><span class="skill-tag-name">离散数学</span></div><div class="skill-tag"><span class="skill-tag-name">Python</span></div><div class="skill-tag"><span class="skill-tag-name">数智空间设计</span></div><div class="skill-tag"><span class="skill-tag-name">数智建模技术</span></div><div class="skill-tag"><span class="skill-tag-name">数据结构</span></div><div class="skill-tag"><span class="skill-tag-name">数字逻辑</span></div>
                 </div>
             </div>
         </div>
 
-        <h2 class="section-title" id="projects" style="margin-top: 60px;">项目经历</h2>
+        <p><a href="mailto:moxue2026@163.com">邮件联系</a></p><h2 class="section-title" id="development" style="margin-top:60px">开发项目</h2><div class="development-cards"><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">RAG</div><div class="item-content"><div class="item-header"><div class="item-title">Local PDF Chat RAG</div><div class="item-subtitle">二次开发 · 2026.10–2026.12</div></div><ul class="detailed-content"><li>将 PDF 解析切换为 pdfplumber，保留页码并关联答案引用。</li><li>用 DeepSeek API 提取结构化事实，对不同来源做一致、冲突或信息不足的判断。</li><li>改进入库和 FAISS／BM25 双索引流程，补充引用原文与来源校验。</li></ul><div class="tags-container">Python · PDF 问答 · 事实核验</div></div></div></div><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">GAME</div><div class="item-content"><div class="item-header"><div class="item-title">飞机大战</div><div class="item-subtitle">单人模式 · 2026.02</div></div><ul class="detailed-content"><li>用 HTML、CSS 和 JavaScript 制作网页游戏，借助 AI 编程工具进行两轮迭代。</li><li>增加不同战机样式，调试移动范围、操作卡顿及页面跳转。</li><li><a style="color:#7dd3fc" href="games/airplane/index.html" onclick="event.stopPropagation()">试玩单人模式</a></li></ul><div class="tags-container"><a href="games/airplane/index.html" onclick="event.stopPropagation()">试玩单人模式</a></div></div></div></div></div><h2 class="section-title" id="projects" style="margin-top:60px">竞赛与方案</h2>
 
         <!-- 横向椭圆滚动容器：项目经历 -->
-        <div class="horizontal-scroll-container elliptical-container" id="project-carousel">
+        <div class="horizontal-scroll-container elliptical-container" id="project-carousel"><div class="elliptical-wrapper"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">RB</div><div class="item-content"><div class="item-header"><div class="item-title">先进机器人及仿真技术大赛</div><div class="item-subtitle">省赛二等奖 · 国赛三等奖 · 2025.11</div></div><ul class="detailed-content"><li>省赛阶段围绕膝关节康复装备查阅论文，为初步方案中的功能创新点找依据。</li><li>国赛阶段参与筛选整合功能，完善项目方案书及 PPT 的演示逻辑。</li></ul><div class="tags-container">创新赛道 · 技术调研</div></div></div></div>
             
             <div class="elliptical-wrapper">
                 <div class="list-item" onclick="flipCard(this)">
@@ -710,9 +713,9 @@
                         </div>
 
                         <ul class="detailed-content">
-                            <li>主导选题策划，提出多项创新方案确立项目方向。</li>
-                            <li>承担关键对外协调，作为指导老师与团队间的高效沟通桥梁。</li>
-                            <li>统筹线下协作，完成两轮项目打磨及最终成果修缮，保障项目高质量推进。</li>
+                            <li>提出课堂辅助教育平台的选题和整体构想，调研 AI 技术并梳理功能方案。</li>
+                            <li>主动联系指导老师，推动三人团队讨论方案。</li>
+                            <li>参与完善参赛演示 PPT 的内容与结构。</li>
                         </ul>
 
                         <div class="tags-container">
@@ -756,7 +759,7 @@
                         </div>
 
                         <ul class="detailed-content">
-                            <li>在团队中担任队长，负责指导老师链接及组内交流组织。</li>
+                            <li>在团队中担任队长，负责指导老师联络及组内交流组织。</li>
                             <li>赛中统筹协调各部分运营并主导核心决策。</li>
                         </ul>
 
@@ -783,20 +786,20 @@
                 </div>
             </div>
 
-            <!-- 横向排列的弧形卡片区 -->
-            <div class="dial-cards">
+            
+            <div class="dial-cards"><div class="list-item" onclick="flipCard(this)"><div class="item-icon">二课</div><div class="item-content"><div class="item-header"><div class="item-title">学习部部长／第二课堂联络员</div><div class="item-subtitle">2026.08 至今</div></div><ul class="detailed-content"><li>对接校第二课堂，负责学院第二课堂系统的日常管理，解答同学关于活动和学时的问题。</li><li>指导新部员发布线上活动、填写备案表和发放学时。</li></ul><div class="tags-container">第二课堂 · 部员培训</div></div></div>
                 <div class="list-item arc-card-0" onclick="flipCard(this)">
                     <div class="item-icon brake-element">21</div>
                     <div class="item-content">
                         <div class="item-header">
                             <div class="item-title brake-element">“21世纪杯”演讲比赛筹备</div>
-                            <div class="item-subtitle brake-element">核心联络官 · 2026.03 - 2026.04</div>
+                            <div class="item-subtitle brake-element">活动负责人 · 2026.03 - 2026.04</div>
                         </div>
 
                         <ul class="detailed-content">
-                            <li>面对仅3天的筹备期，主动请缨，在72小时内打通全院宣发链路并完成赛前组织工作。</li>
-                            <li>跨院系邀请研究生嘉宾提升赛事规格，联动各年级长实现通知精准覆盖，搭建第二课堂报名通道。</li>
-                            <li>制定标准化执行分工表，统筹收集选手信息。最终实现赛事零延误启动。</li>
+                            <li>主动担任活动负责人，5 天内完成赛事筹备。</li>
+                            <li>统筹赛事宣传、嘉宾对接和选手信息收集，在“到梦空间”发布线上活动。</li>
+                            <li>梳理报名流程，制定人员分工表并跟进执行。</li>
                         </ul>
 
                         <div class="tags-container">
